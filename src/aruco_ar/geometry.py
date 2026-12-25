@@ -34,7 +34,7 @@ def marker_window(
     side = poster_w / scale
     cx = poster_w / 2 - off_x * side
     cy = poster_h / 2 - off_y * side
-    half = side/2
+    half = side / 2
 
     return np.float32(
         [
