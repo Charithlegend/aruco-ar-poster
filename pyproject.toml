@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aruco-ar-poster"
+description = "Hang a virtual poster on a wall that carries an ArUco marker"
+readme = "README.md"
+requires-python = ">=3.10"
+# headless = OpenCV without window functions, so it also runs on a CI server.
+# 4.7 is the first version with cv2.aruco.ArucoDetector.
+dependencies = ["numpy", "opencv-python-headless>=4.7"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+aruco-ar = "aruco_ar.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "aruco_ar.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=aruco_ar --cov-report=term-missing --cov-fail-under=90"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
