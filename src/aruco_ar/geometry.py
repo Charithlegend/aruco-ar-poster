@@ -28,7 +28,22 @@ def marker_window(
     A real marker is square, so this window has to be square too. If it is not,
     the homography squeezes the poster to make it fit.
     """
-    raise NotImplementedError
+    if scale <= 0:
+        raise ValueError("scale must be greater than 0")
+
+    side = poster_w / scale
+    cx = poster_w / 2 - off_x * side
+    cy = poster_h / 2 - off_y * side
+    half = side/2
+
+    return np.float32(
+        [
+            [cx - half, cy - half],  # top left
+            [cx + half, cy - half],  # top right
+            [cx + half, cy + half],  # bottom right
+            [cx - half, cy + half],  # bottom left
+        ]
+    )
 
 
 def homography(src: np.ndarray, dst: np.ndarray) -> np.ndarray:
