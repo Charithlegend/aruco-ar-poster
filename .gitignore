@@ -1,0 +1,12 @@
+.venv/
+.idea/
+__pycache__/
+*.egg-info/
+.coverage
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+demo/
+result.png
+legacy/*.jpg
