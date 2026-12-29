@@ -8,5 +8,6 @@ __pycache__/
 build/
 dist/
 demo/
-result.png
+/result.png
+results/
 legacy/*.jpg
