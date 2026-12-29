@@ -40,7 +40,7 @@ The theory, with worked numbers, is in [docs/CONCEPTS.md](docs/CONCEPTS.md).
 
 | Workflow | Runs on | What it does |
 |---|---|---|
-| `ci.yml` | pull request, push to `main` | ruff, then pytest on Python 3.10 and 3.13 with OpenCV 4 and 5 |
+| `ci.yml` | pull request, push to `main` | ruff, then pytest on Python 3.10 and 3.13 with OpenCV |
 | `demo.yml` | pull request | renders the demo images and attaches them to the run |
 | `release.yml` | tag `v*` | runs the CI checks, builds the package, publishes a GitHub Release |
 
