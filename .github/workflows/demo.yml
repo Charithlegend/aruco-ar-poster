@@ -1,0 +1,25 @@
+# Render the demo images and attach them to the run, so a pull request can be
+# checked by eye as well as by tests.
+name: Demo
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install .
+      - run: python scripts/render_demo.py demo
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-images
+          path: demo/
